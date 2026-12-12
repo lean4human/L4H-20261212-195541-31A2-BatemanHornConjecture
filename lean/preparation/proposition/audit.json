@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The degree bound excludes zero and all degree zero polynomials and permits a singleton family.",
+      "clause": "polynomial-family",
+      "conclusion": "Each fixed family that satisfies the hypotheses has its own asserted counting asymptotic.",
+      "definitions": "Polynomial ℤ is the ring of univariate polynomials with integer coefficients, and the finset cardinality is k.",
+      "dependencies": "The Mathlib notions of polynomial degree, leading coefficient and finite set cardinality represent the corresponding integer-polynomial data.",
+      "hypotheses": "Nonemptiness gives k at least one, the degree bound excludes constants, and every leading coefficient must be strictly positive.",
+      "nonvacuity": "The singleton consisting of X satisfies the degree, sign, irreducibility and avoidance hypotheses, with 1 a witness at every prime.",
+      "quantifiers": "The outer universal quantifier ranges over finite families, and the degree and sign conditions apply to each member.",
+      "scope_and_credit": "The opening paragraph on page 363 fixes the same coefficient ring and leading sign, with positive degrees implicit in irreducibility over the rational field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive-degree polynomial 2X is rationally irreducible but fails avoidance at 2. The leading sign excludes minus X from being a second representative of the scalar class of X.",
+      "clause": "irreducibility-and-distinctness",
+      "conclusion": "The rationally irreducible members of a source family are therefore primitive and irreducible over the integers. Conversely, two primitive integer polynomials that are rationally proportional differ by a sign, and two with positive leading coefficients must then coincide.",
+      "definitions": "Gauss's lemma identifies irreducibility of a positive-degree integer polynomial with primitivity together with irreducibility over the rationals.",
+      "dependencies": "The equivalence uses Gauss's lemma and uniqueness of the primitive positive-leading integer representative of each rational scalar class.",
+      "hypotheses": "If a prime divided the content of a member, it would divide that member's value at every integer and violate common local avoidance.",
+      "nonvacuity": "The polynomials X and X plus 2 are admissible, irreducible and nonproportional, so a family can have different members of the same degree.",
+      "quantifiers": "Lean tests irreducibility for each member and encodes pairwise distinct membership through the finite set.",
+      "scope_and_credit": "Page 363 expressly imposes rational irreducibility and pairwise nonproportionality. The finset, the integer irreducibility conditions, the leading signs and the local hypothesis jointly specify the same class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair X and X plus 1 covers both residues modulo 2 and fails joint avoidance, although each polynomial separately has a proper root set modulo every prime.",
+      "clause": "common-local-avoidance",
+      "conclusion": "A nonnegative representative of an integer residue preserves each polynomial evaluation modulo p, so the integer and natural witnesses are equivalent.",
+      "definitions": "Reduction modulo a prime turns divisibility of the product into existence of a vanishing factor in a field.",
+      "dependencies": "The equivalence uses reduction of integer polynomial evaluation and the absence of zero divisors in a prime residue field.",
+      "hypotheses": "The witness avoids all roots modulo p at once, which is equivalent to the union of the root sets being a proper subset of the residue field.",
+      "nonvacuity": "For X and X plus 2 an odd input avoids both roots modulo 2, and at every larger prime at most two residues are excluded.",
+      "quantifiers": "For each prime p there is one input n shared by all members, and n may depend on p.",
+      "scope_and_credit": "This formalizes the excluded case of omega equal to p just below the Euler product on page 363.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N equal to zero the interval is empty. The upstream definition includes zero and allows prime absolute values of negative evaluations, so it can differ by only a bounded amount for a fixed family whose members are eventually positive.",
+      "clause": "simultaneous-positive-prime-count",
+      "conclusion": "The resulting cardinality is the simultaneous count Q on the left side of formula (1).",
+      "definitions": "The set cardinality counts inputs once each, and the sign test and natAbs.Prime together denote positive prime values.",
+      "dependencies": "The bounded interval makes the set finite, and the cast to the reals preserves the cardinality for the limiting ratio.",
+      "hypotheses": "The inequalities give the inclusive interval from 1 to N, and the memberwise conjunction imposes positivity and primality on every evaluated value.",
+      "nonvacuity": "For X and X plus 2, the input 3 contributes one when the cutoff reaches 3, because the two values are 3 and 5.",
+      "quantifiers": "An input n is counted exactly when every member produces a prime at that same n.",
+      "scope_and_credit": "Page 363 defines the count on positive inputs giving all prime values and explicitly ignores the finitely many inputs with a negative value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton the factor is the reciprocal of its degree, and for a family of linear polynomials the degree product is one.",
+      "clause": "degree-product",
+      "conclusion": "Dividing C by the product of the degrees puts one reciprocal degree per polynomial in the leading coefficient.",
+      "definitions": "The natural degree equals the ordinary degree of each polynomial under the positive-degree hypothesis.",
+      "dependencies": "The expression uses the natural degree, the finset product and the natural-to-real embedding.",
+      "hypotheses": "Every degree is at least one, so the product and its real cast are strictly positive.",
+      "nonvacuity": "The original example X and X squared plus X plus 1 has degrees one and two, so formula (3) has coefficient one half of its local constant.",
+      "quantifiers": "The product has one factor for each member of the fixed family.",
+      "scope_and_credit": "Page 363 places the product of reciprocal degrees outside C, and page 365 illustrates that normalization in formula (3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A shared root contributes a single element even when several polynomials vanish there. Only prime indices enter the product.",
+      "clause": "union-of-residue-roots",
+      "conclusion": "Each residue contributes at most one to the local count, and omega of p divided by p is the fraction of residues excluded.",
+      "definitions": "The coefficient map reduces the polynomials into the prime residue field before evaluating them, so the set is the union of their root sets.",
+      "dependencies": "The interpretation uses the prime residue field and compatibility of polynomial evaluation with the integer coefficient map.",
+      "hypotheses": "A product vanishes in the prime residue field exactly when a factor vanishes, and the common avoidance witness makes omega of p strictly smaller than p.",
+      "nonvacuity": "For X and X plus 2 the shared root modulo 2 gives omega of 2 equal to one, whereas distinct roots modulo 3 give omega of 3 equal to two.",
+      "quantifiers": "At each prime p, a residue enters the counted set if any member vanishes at that residue.",
+      "scope_and_credit": "Page 363 defines omega by the product congruence. Page 364 proves additivity of the individual root counts at all sufficiently large primes, where the root sets are disjoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty partial product is one. A prime covering all residues would make its local factor zero and is excluded by the hypotheses.",
+      "clause": "positive-ordered-euler-product",
+      "conclusion": "The limit of these prime-cutoff products defines the same C used in the main term.",
+      "definitions": "The integer exponent is minus the family cardinality, and the resulting factor divides the joint survival fraction by the survival probability of k independent residues.",
+      "dependencies": "The proof on pages 364 and 365 combines eventual root-count additivity, prime-ideal estimates and a summable quadratic remainder. The logarithmic tail converges, which gives a positive limit when all factors are positive.",
+      "hypotheses": "Each selected prime is at least two, and common avoidance makes the factor involving omega strictly positive.",
+      "nonvacuity": "For the singleton X each prime has one root, so the factors cancel at every prime and the limiting constant is one.",
+      "quantifiers": "The finite product uses all primes strictly below the natural cutoff M, and the later conclusion quantifies a single positive limit C for the fixed family.",
+      "scope_and_credit": "Bateman and Horn proved convergence of the local product and conjectured the simultaneous counting asymptotic with that constant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any small cutoffs with a zero denominator are outside the eventual tail. Allowing real cutoffs gives the same asymptotic by taking the floor and comparing the main terms.",
+      "clause": "conjectured-counting-asymptotic",
+      "conclusion": "The quotient tending to one expresses formula (1) with its leading coefficient C divided by D and exponent k on the logarithm.",
+      "definitions": "For fixed k the integral of the reciprocal kth power of the natural logarithm from 2 to N is asymptotic to N divided by the kth power of log N, since the ratio of their derivatives tends to one.",
+      "dependencies": "The comparison uses the elementary integral asymptotic and uniqueness of the real Euler-product limit. The fixed upstream Lean statement uses the same main term and its body is sorry.",
+      "hypotheses": "For N greater than one the denominator is positive because C, the degree product, N and log N are positive.",
+      "nonvacuity": "For X the asymptotic reduces to the prime number theorem, while the admissible singleton X squared plus 1 would already imply infinitely many prime values of that polynomial.",
+      "quantifiers": "For every fixed admissible family, the C that is the limit of its partial products also appears in the counting limit as the natural cutoff tends to infinity.",
+      "scope_and_credit": "The 1962 paper gives the full fixed-family asymptotic as formula (1), a sieve upper bound as formula (2), and the single linear case as an established special case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3cb88043448297aca2dfb507a050a690daffb40a30a9eb0a1c344f0d469ac664",
+  "repository": "lean4human/L4H-20261212-195541-31A2-BatemanHornConjecture",
+  "reviewer_operation": "site-review-ymgwQgEdor4gietSjo4MgCYB5XMfFUss1xNpWDTwjzg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 363 gives one conjectural formula for the count of inputs on which all members of a fixed polynomial family are simultaneously prime. The target preserves the individual polynomial hypotheses and the family conditions, including common local avoidance. It encodes the full asymptotic of formula (1) using the positive prime-ordered Euler limit, the product of the degrees and the equivalent logarithmic main term. Pages 364 and 365 prove product convergence, and the prime number theorem for arithmetic progressions gives the single linear case. The fixed upstream Lean declaration has a sorry body. The same administrative revision identifies the 1962 paper as the original conjecture and the November 2026 introduction as a record of open status. Theorem A of that paper concerns two variables, and the other registered references cover convergence, special cases or a formal statement.",
+  "source_digest": "615b5af937f0b54eb25e611dc863a4ebb48d6116ad0ab48cd2084d4cc8e98895",
+  "target_id": "proposition"
+}

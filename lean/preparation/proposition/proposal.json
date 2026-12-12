@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k\\ge 1$ and let $f_1,\\ldots,f_k\\in\\mathbb{Z}[X]$ be nonconstant polynomials with positive leading coefficients.",
+      "id": "polynomial-family",
+      "lean_fragment": "∀ (polys : Finset (Polynomial ℤ)),\n  polys.Nonempty →\n  (∀ f ∈ polys, 1 ≤ f.degree ∧ Irreducible f ∧ 0 < f.leadingCoeff)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $f_i$ is irreducible over $\\mathbb{Q}$, and no two differ by a nonzero rational scalar.",
+      "id": "irreducibility-and-distinctness",
+      "lean_fragment": "∀ (polys : Finset (Polynomial ℤ)),\n  polys.Nonempty →\n  (∀ f ∈ polys, 1 ≤ f.degree ∧ Irreducible f ∧ 0 < f.leadingCoeff) →\n  (∀ p : ℕ, p.Prime → ∃ n : ℕ, ∀ f ∈ polys, ¬ ((p : ℤ) ∣ f.eval (n : ℤ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every prime $p$ there is an integer $n$ such that $p\\nmid f_1(n)\\cdots f_k(n)$.",
+      "id": "common-local-avoidance",
+      "lean_fragment": "(∀ p : ℕ, p.Prime → ∃ n : ℕ, ∀ f ∈ polys, ¬ ((p : ℤ) ∣ f.eval (n : ℤ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $Q(N)$ count the positive integers $n\\le N$ for which every $f_i(n)$ is a positive prime.",
+      "id": "simultaneous-positive-prime-count",
+      "lean_fragment": "let count : ℕ → ℝ := fun N =>\n    (({n : ℕ | 0 < n ∧ n ≤ N ∧\n      ∀ f ∈ polys, 0 < f.eval (n : ℤ) ∧ (f.eval (n : ℤ)).natAbs.Prime}).ncard : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $D=\\prod_{i=1}^k\\deg f_i$",
+      "id": "degree-product",
+      "lean_fragment": "let degrees : ℕ := polys.prod (fun f => f.natDegree)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each prime $p$ let $\\omega(p)$ count the residue classes modulo $p$ on which at least one $f_i$ vanishes.",
+      "id": "union-of-residue-roots",
+      "lean_fragment": "let omega : ℕ → ℕ := fun p =>\n    ({r : ZMod p | ∃ f ∈ polys, (f.map (Int.castRingHom (ZMod p))).eval r = 0}).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The local factors give the positive constant\n\n$$\nC=\\lim_{M\\to\\infty}\\prod_{\\substack{p<M\\\\ p\\ \\mathrm{prime}}}\n\\left(1-\\frac{1}{p}\\right)^{-k}\n\\left(1-\\frac{\\omega(p)}{p}\\right).\n$$",
+      "id": "positive-ordered-euler-product",
+      "lean_fragment": "let partialProduct : ℕ → ℝ := fun M =>\n    ((Finset.range M).filter Nat.Prime).prod (fun p =>\n      (1 - (1 : ℝ) / (p : ℝ)) ^ (-(polys.card : ℤ)) *\n        (1 - (omega p : ℝ) / (p : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such family satisfy the following asymptotic formula?\n\n$$\nQ(N)\\sim \\frac{C}{D}\\int_2^N\\frac{dt}{(\\log t)^k}\n\\qquad (N\\to\\infty).\n$$\n\nEquivalently, the main term is $\\dfrac{C}{D}\\dfrac{N}{(\\log N)^k}$.",
+      "id": "conjectured-counting-asymptotic",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧ Filter.Tendsto partialProduct Filter.atTop (nhds C) ∧\n    Filter.Tendsto\n      (fun N : ℕ => count N / (C / (degrees : ℝ) * (N : ℝ) / (Real.log (N : ℝ)) ^ polys.card))\n      Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3ed72a001c3c7da9334f276ec77f148f81335d90",
+  "reading": {
+    "en": {
+      "contribution": "This entry records the counting conjecture in Lean. It specifies the common input, the prime residue classes that determine the local constant, and the product of degrees in the leading coefficient.",
+      "credit": "Paul T. Bateman and Roger A. Horn proposed the asymptotic in 1962 and proved convergence of the local product. The prime number theorem for arithmetic progressions gives the single linear case. The Formal Conjectures Authors recorded a Lean statement of the general conjecture.",
+      "motivation": "For a fixed family of polynomials, how often does a single positive integer make all the values prime? Small primes can obstruct the whole family even when each polynomial passes its own local tests.",
+      "statement": "Fix a family satisfying the assumptions below. Let $Q(N)$ count the positive integers $n\\le N$ for which every $f_i(n)$ is a positive prime. Set $D=\\prod_{i=1}^k\\deg f_i$, and for each prime $p$ let $\\omega(p)$ count the residue classes modulo $p$ on which at least one $f_i$ vanishes. The local factors give the positive constant\n\n$$\nC=\\lim_{M\\to\\infty}\\prod_{\\substack{p<M\\\\ p\\ \\mathrm{prime}}}\n\\left(1-\\frac{1}{p}\\right)^{-k}\n\\left(1-\\frac{\\omega(p)}{p}\\right).\n$$\n\nDoes every such family satisfy the following asymptotic formula?\n\n$$\nQ(N)\\sim \\frac{C}{D}\\int_2^N\\frac{dt}{(\\log t)^k}\n\\qquad (N\\to\\infty).\n$$\n\nEquivalently, the main term is $\\dfrac{C}{D}\\dfrac{N}{(\\log N)^k}$.",
+      "title": "Bateman–Horn Conjecture"
+    },
+    "zh": {
+      "contribution": "本条目以 Lean 陈述计数猜想，明确共同输入、决定局部常数的素数模剩余类，以及主项系数中的次数乘积。",
+      "credit": "保罗·贝特曼和罗杰·霍恩于一九六二年提出渐近公式，并证明局部乘积收敛。算术级数素数定理给出单个线性多项式的情形。Formal Conjectures 作者组用 Lean 记录了这一一般猜想。",
+      "motivation": "给定一组多项式，有多少正整数能让它们在同一个输入处同时取素数值？即使每个多项式单独满足局部条件，小素数仍可能阻碍整组多项式同时取素数值。",
+      "statement": "固定一组满足下列假设的多项式。令 $Q(N)$ 为使每个 $f_i(n)$ 都是正素数的正整数 $n\\le N$ 的个数。记 $D=\\prod_{i=1}^k\\deg f_i$。对每个素数 $p$，令 $\\omega(p)$ 为至少使一个 $f_i$ 消失的模 $p$ 剩余类数。由各局部因子定义正实数常数\n\n$$\nC=\\lim_{M\\to\\infty}\\prod_{\\substack{p<M\\\\ p\\ \\mathrm{prime}}}\n\\left(1-\\frac{1}{p}\\right)^{-k}\n\\left(1-\\frac{\\omega(p)}{p}\\right).\n$$\n\n每组这样的多项式都满足下式吗？\n\n$$\nQ(N)\\sim \\frac{C}{D}\\int_2^N\\frac{dt}{(\\log t)^k}\n\\qquad (N\\to\\infty).\n$$\n\n等价地，主项可写成 $\\dfrac{C}{D}\\dfrac{N}{(\\log N)^k}$。",
+      "title": "Bateman–Horn 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-195541-31A2-BatemanHornConjecture",
+  "review_scope": {
+    "boundary_cases": "A fixed prime divisor of every product value is equivalent to full coverage of the residues at that prime. Positive leading coefficients make nonpositive evaluations finite in number for each fixed family. Small cutoffs with a vanishing logarithm have no effect on the asymptotic.",
+    "correspondence": {
+      "conclusion": "The prime-ordered partial products converge to a positive constant C. The simultaneous count divided by the main term tends to one, with C divided by the degree product as coefficient and the family cardinality as the log exponent.",
+      "correspondence": "For each prime the common witness can be replaced by its natural residue representative. The integral from two and the cutoff divided by the corresponding power of its natural logarithm are asymptotic, so both frozen language versions express the limit in Lean.",
+      "definitions": "The count is over common inputs giving positive prime values for the entire family. The local root count is the cardinality of the union of root sets in a prime residue field. The degree factor is the product of the members' degrees.",
+      "hypotheses": "The family is finite and nonempty. Each member has positive degree and leading coefficient. Common local avoidance and Gauss's lemma identify the rationally irreducible, pairwise nonproportional families with the finsets of distinct positive-leading integer irreducibles that satisfy the same avoidance.",
+      "reviewer": "site-review-ymgwQgEdor4gietSjo4MgCYB5XMfFUss1xNpWDTwjzg",
+      "scope": "The target covers the unrestricted fixed-family conjecture under the stated hypotheses. The local product convergence and single linear case are established. The cited November 2026 introduction records the unresolved univariate setting, and the paper proves a result for a two-variable family.",
+      "source_statement": "Paul T. Bateman and Roger A. Horn, A Heuristic Asymptotic Formula Concerning the Distribution of Prime Numbers, Mathematics of Computation 16 (79), July 1962, page 363, opening paragraph, formula (1), and the Euler product and obstruction below it. Pages 364 and 365 prove convergence of the product."
+    },
+    "dependencies": "The frozen proposition imports Mathlib. The upstream comparison uses BatemanHornConjecture.bateman_horn_conjecture at Formal Conjectures commit 9bc65daced6ad17f08f3fada894af359ce75c38b, lines 82 to 90. Both frozen language versions parse with KaTeX 0.19.1.",
+    "domains": "The polynomials are univariate over the integers, the counting inputs are positive naturals, and the local evaluations take place in the prime residue field. The two limits take natural cutoffs and have real values.",
+    "nonvacuity": "The singleton X satisfies every hypothesis and has Euler constant one. The singleton X squared plus 1 is irreducible and has witness 0 at every prime, so the hypotheses include nonlinear cases.",
+    "preparer": "site-publication-3ed72a001c3c7da9334f276ec77f148f81335d90",
+    "reviewer": "site-review-ymgwQgEdor4gietSjo4MgCYB5XMfFUss1xNpWDTwjzg",
+    "source_sha256": "615b5af937f0b54eb25e611dc863a4ebb48d6116ad0ab48cd2084d4cc8e98895",
+    "target_digest": "ce28ebbc5a7376eff31a7285c631894dfdf14d208a888609115f8a00dd71b2c1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul T. Bateman",
+      "Roger A. Horn"
+    ],
+    "locator": "Mathematics of Computation 16 (79), July 1962, page 363, formula (1) and the Euler product immediately below it. Pages 364–365 prove product convergence.",
+    "path": "README.md",
+    "prior_credit": "Bateman and Horn proposed the asymptotic and proved convergence of the local product. The prime number theorem for arithmetic progressions gives the single linear case. The Formal Conjectures Authors recorded a Lean statement of the general conjecture.",
+    "revision": "3ed72a001c3c7da9334f276ec77f148f81335d90",
+    "sha256": "615b5af937f0b54eb25e611dc863a4ebb48d6116ad0ab48cd2084d4cc8e98895"
+  },
+  "source_digest": "615b5af937f0b54eb25e611dc863a4ebb48d6116ad0ab48cd2084d4cc8e98895",
+  "sources": {
+    "README.md": {
+      "sha256": "615b5af937f0b54eb25e611dc863a4ebb48d6116ad0ab48cd2084d4cc8e98895"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (polys : Finset (Polynomial ℤ)),\n  polys.Nonempty →\n  (∀ f ∈ polys, 1 ≤ f.degree ∧ Irreducible f ∧ 0 < f.leadingCoeff) →\n  (∀ p : ℕ, p.Prime → ∃ n : ℕ, ∀ f ∈ polys, ¬ ((p : ℤ) ∣ f.eval (n : ℤ))) →\n  let omega : ℕ → ℕ := fun p =>\n    ({r : ZMod p | ∃ f ∈ polys, (f.map (Int.castRingHom (ZMod p))).eval r = 0}).ncard\n  let partialProduct : ℕ → ℝ := fun M =>\n    ((Finset.range M).filter Nat.Prime).prod (fun p =>\n      (1 - (1 : ℝ) / (p : ℝ)) ^ (-(polys.card : ℤ)) *\n        (1 - (omega p : ℝ) / (p : ℝ)))\n  let degrees : ℕ := polys.prod (fun f => f.natDegree)\n  let count : ℕ → ℝ := fun N =>\n    (({n : ℕ | 0 < n ∧ n ≤ N ∧\n      ∀ f ∈ polys, 0 < f.eval (n : ℤ) ∧ (f.eval (n : ℤ)).natAbs.Prime}).ncard : ℝ)\n  ∃ C : ℝ, 0 < C ∧ Filter.Tendsto partialProduct Filter.atTop (nhds C) ∧\n    Filter.Tendsto\n      (fun N : ℕ => count N / (C / (degrees : ℝ) * (N : ℝ) / (Real.log (N : ℝ)) ^ polys.card))\n      Filter.atTop (nhds (1 : ℝ))\n\n)\n",
+    "state": "preparing",
+    "target_digest": "ce28ebbc5a7376eff31a7285c631894dfdf14d208a888609115f8a00dd71b2c1"
+  },
+  "target_id": "proposition"
+}

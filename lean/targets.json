@@ -24,6 +24,30 @@
           "value": "这一猜想给出固定多项式族同时取素数值的频率。形式化可以固定局部条件、欧拉积的取极限顺序和精确主项系数，从而在同一命题下研究多类素数模式。"
         }
       },
+      "review": {
+        "boundary_cases": "A fixed prime divisor of every product value is equivalent to full coverage of the residues at that prime. Positive leading coefficients make nonpositive evaluations finite in number for each fixed family. Small cutoffs with a vanishing logarithm have no effect on the asymptotic.",
+        "correspondence": {
+          "conclusion": "The prime-ordered partial products converge to a positive constant C. The simultaneous count divided by the main term tends to one, with C divided by the degree product as coefficient and the family cardinality as the log exponent.",
+          "correspondence": "For each prime the common witness can be replaced by its natural residue representative. The integral from two and the cutoff divided by the corresponding power of its natural logarithm are asymptotic, so both frozen language versions express the limit in Lean.",
+          "definitions": "The count is over common inputs giving positive prime values for the entire family. The local root count is the cardinality of the union of root sets in a prime residue field. The degree factor is the product of the members' degrees.",
+          "hypotheses": "The family is finite and nonempty. Each member has positive degree and leading coefficient. Common local avoidance and Gauss's lemma identify the rationally irreducible, pairwise nonproportional families with the finsets of distinct positive-leading integer irreducibles that satisfy the same avoidance.",
+          "reviewer": "site-review-ymgwQgEdor4gietSjo4MgCYB5XMfFUss1xNpWDTwjzg",
+          "scope": "The target covers the unrestricted fixed-family conjecture under the stated hypotheses. The local product convergence and single linear case are established. The cited November 2026 introduction records the unresolved univariate setting, and the paper proves a result for a two-variable family.",
+          "source_statement": "Paul T. Bateman and Roger A. Horn, A Heuristic Asymptotic Formula Concerning the Distribution of Prime Numbers, Mathematics of Computation 16 (79), July 1962, page 363, opening paragraph, formula (1), and the Euler product and obstruction below it. Pages 364 and 365 prove convergence of the product."
+        },
+        "dependencies": "The frozen proposition imports Mathlib. The upstream comparison uses BatemanHornConjecture.bateman_horn_conjecture at Formal Conjectures commit 9bc65daced6ad17f08f3fada894af359ce75c38b, lines 82 to 90. Both frozen language versions parse with KaTeX 0.19.1.",
+        "domains": "The polynomials are univariate over the integers, the counting inputs are positive naturals, and the local evaluations take place in the prime residue field. The two limits take natural cutoffs and have real values.",
+        "evidence": {
+          "audit_sha256": "aed5685a11d0e579a322fef6cfedf47492fc35f888a7085b274366dd97f55917",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3cb88043448297aca2dfb507a050a690daffb40a30a9eb0a1c344f0d469ac664"
+        },
+        "nonvacuity": "The singleton X satisfies every hypothesis and has Euler constant one. The singleton X squared plus 1 is irreducible and has witness 0 at every prime, so the hypotheses include nonlinear cases.",
+        "preparer": "site-publication-3ed72a001c3c7da9334f276ec77f148f81335d90",
+        "reviewer": "site-review-ymgwQgEdor4gietSjo4MgCYB5XMfFUss1xNpWDTwjzg",
+        "source_sha256": "615b5af937f0b54eb25e611dc863a4ebb48d6116ad0ab48cd2084d4cc8e98895",
+        "target_digest": "ce28ebbc5a7376eff31a7285c631894dfdf14d208a888609115f8a00dd71b2c1"
+      },
       "source": {
         "authors": [
           "Paul T. Bateman",
@@ -35,7 +59,7 @@
         "revision": "3ed72a001c3c7da9334f276ec77f148f81335d90",
         "sha256": "615b5af937f0b54eb25e611dc863a4ebb48d6116ad0ab48cd2084d4cc8e98895"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ce28ebbc5a7376eff31a7285c631894dfdf14d208a888609115f8a00dd71b2c1"
     }
   }
