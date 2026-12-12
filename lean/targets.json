@@ -32,8 +32,8 @@
         "locator": "Mathematics of Computation 16 (79), July 1962, page 363, formula (1) and the Euler product immediately below it. Pages 364–365 prove product convergence.",
         "path": "README.md",
         "prior_credit": "Bateman and Horn proposed the asymptotic and proved convergence of the local product. The prime number theorem for arithmetic progressions gives the single linear case. The Formal Conjectures Authors recorded a Lean statement of the general conjecture.",
-        "revision": "e6fee6855b187667b7b14a64c659a763965bccc3",
-        "sha256": "387c5399b11ace70d8c58073e63665817db58137075694d2ee4130c86223325b"
+        "revision": "3ed72a001c3c7da9334f276ec77f148f81335d90",
+        "sha256": "615b5af937f0b54eb25e611dc863a4ebb48d6116ad0ab48cd2084d4cc8e98895"
       },
       "state": "preparing",
       "target_digest": "ce28ebbc5a7376eff31a7285c631894dfdf14d208a888609115f8a00dd71b2c1"
