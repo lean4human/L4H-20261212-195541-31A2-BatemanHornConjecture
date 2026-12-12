@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-195541-31A2-BatemanHornConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a family satisfying the assumptions below. Let $Q(N)$ count the positive integers $n\\le N$ for which every $f_i(n)$ is a positive prime. Set $D=\\prod_{i=1}^k\\deg f_i$, and for each prime $p$ let $\\omega(p)$ count the residue classes modulo $p$ on which at least one $f_i$ vanishes. The local factors give the positive constant\n\n$$\nC=\\lim_{M\\to\\infty}\\prod_{\\substack{p<M\\\\ p\\ \\mathrm{prime}}}\n\\left(1-\\frac{1}{p}\\right)^{-k}\n\\left(1-\\frac{\\omega(p)}{p}\\right).\n$$\n\nDoes every such family satisfy the following asymptotic formula?\n\n$$\nQ(N)\\sim \\frac{C}{D}\\int_2^N\\frac{dt}{(\\log t)^k}\n\\qquad (N\\to\\infty).\n$$\n\nEquivalently, the main term is $\\dfrac{C}{D}\\dfrac{N}{(\\log N)^k}$.",
+          "title": "Bateman–Horn Conjecture",
+          "value": "The conjecture specifies the frequency of simultaneous prime values in a fixed polynomial family. A formal statement fixes the local conditions, the order of the Euler product and the exact asymptotic coefficient common to many prime-pattern problems."
+        },
+        "zh": {
+          "statement": "固定一组满足下列假设的多项式。令 $Q(N)$ 为使每个 $f_i(n)$ 都是正素数的正整数 $n\\le N$ 的个数。记 $D=\\prod_{i=1}^k\\deg f_i$。对每个素数 $p$，令 $\\omega(p)$ 为至少使一个 $f_i$ 消失的模 $p$ 剩余类数。由各局部因子定义正实数常数\n\n$$\nC=\\lim_{M\\to\\infty}\\prod_{\\substack{p<M\\\\ p\\ \\mathrm{prime}}}\n\\left(1-\\frac{1}{p}\\right)^{-k}\n\\left(1-\\frac{\\omega(p)}{p}\\right).\n$$\n\n每组这样的多项式都满足下式吗？\n\n$$\nQ(N)\\sim \\frac{C}{D}\\int_2^N\\frac{dt}{(\\log t)^k}\n\\qquad (N\\to\\infty).\n$$\n\n等价地，主项可写成 $\\dfrac{C}{D}\\dfrac{N}{(\\log N)^k}$。",
+          "title": "Bateman–Horn 猜想",
+          "value": "这一猜想给出固定多项式族同时取素数值的频率。形式化可以固定局部条件、欧拉积的取极限顺序和精确主项系数，从而在同一命题下研究多类素数模式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul T. Bateman",
+          "Roger A. Horn"
+        ],
+        "locator": "Mathematics of Computation 16 (79), July 1962, page 363, formula (1) and the Euler product immediately below it. Pages 364–365 prove product convergence.",
+        "path": "README.md",
+        "prior_credit": "Bateman and Horn proposed the asymptotic and proved convergence of the local product. The prime number theorem for arithmetic progressions gives the single linear case. The Formal Conjectures Authors recorded a Lean statement of the general conjecture.",
+        "revision": "e6fee6855b187667b7b14a64c659a763965bccc3",
+        "sha256": "387c5399b11ace70d8c58073e63665817db58137075694d2ee4130c86223325b"
+      },
+      "state": "preparing",
+      "target_digest": "ce28ebbc5a7376eff31a7285c631894dfdf14d208a888609115f8a00dd71b2c1"
+    }
+  }
 }
